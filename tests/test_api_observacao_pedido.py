@@ -15,3 +15,31 @@ def test_deve_adicionar_observacao(client):
     assert response.status_code == 200
 
     data = response.json()
+
+    def test_nao_deve_aceitar_observacao_vazia(client):
+        response = client.post(
+        "/lanchonete/pedidos/1/observacao",
+        json={
+            "observacao": ""
+        }
+    )
+
+    # TODO: validar erro
+
+def test_nao_deve_adicionar_observacao_em_pedido_finalizado(client):
+    # TODO: criar cliente
+
+    # TODO: criar produto
+
+    # TODO: criar pedido
+
+    # TODO: finalizar pedido
+
+    response = client.post(
+        "/lanchonete/pedidos/1/observacao",
+        json={
+            "observacao": "Sem molho"
+        }
+    )
+
+    # TODO: validar erro

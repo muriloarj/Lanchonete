@@ -140,5 +140,4 @@ class LanchoneteService:
         """
         return db.pedidos_por_codigo.get(cod_pedido)
 
-
 service = LanchoneteService()

@@ -33,6 +33,7 @@ class Pedido:
         self.qtd_max_produtos = int(qtd_max_produtos)
         self.listaProdutos: List[Produto] = []
         self.esta_entregue: bool = False
+        self.observacao: ""
 
         if self.qtd_max_produtos <= 0:
             raise ValueError("Quantidade máxima deve ser maior que zero")
@@ -80,3 +81,16 @@ class Pedido:
         for p in self.listaProdutos:
             total += p.preco_final()
         return float(total)
+
+    def adicionar_observacao(self, texto: str):
+        if self.status == "finalizado":
+            raise PedidoFinalizadoError("Não é possível adicionar observação a um pedido finalizado.")
+        
+        texto_limpo = texto.strip()
+        if not texto_limpo:
+            raise ObservacaoInvalidaError("A observação não pode estar vazia.")
+        
+        if len(texto_limpo) > 200:
+            raise ObservacaoInvalidaError("A observação deve ter no máximo 200 caracteres.")
+            
+        self.observacao = texto_limpo

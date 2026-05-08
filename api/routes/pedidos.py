@@ -56,3 +56,20 @@ def obter(cod_pedido: int):
         esta_entregue=pedido.esta_entregue,
         produtos=[p.codigo for p in pedido.listaProdutos],
     )
+
+@router.post("/{cod_pedido}/observacao")
+def adicionar_observacao(cod_pedido: int, body: ObservacaoInput):
+    
+    pedido = service.buscar_por_codigo(cod_pedido)
+    if not pedido:
+        raise HTTPException(status_code=404, detail="Pedido não encontrado")
+
+    resultado = service.adicionar_observacao(cod_pedido, body.observacao)
+
+    if not resultado:
+        raise HTTPException(
+            status_code=400, 
+            detail="Não é possível adicionar observação a um pedido finalizado"
+        )
+
+    return {"ok": True, "mensagem": "Observação adicionada com sucesso"}

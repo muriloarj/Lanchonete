@@ -142,3 +142,18 @@ class LanchoneteService:
 
 
 service = LanchoneteService()
+
+    def adicionar_observacao(self, cod_pedido: int, observacao: str) -> bool:
+
+    pedido = self.pedido_repository.buscar_por_codigo(cod_pedido)
+
+    if pedido is None:
+        return False
+
+    resultado = pedido.adicionar_observacao(observacao)
+
+    if resultado:
+        self.pedido_repository.atualizar(pedido)
+        return True
+
+    return False
